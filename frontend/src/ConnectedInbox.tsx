@@ -4,6 +4,10 @@ import { api, ApiError, stamp, type Report } from "./api";
 import { Chip } from "./components";
 import "./inbox.css";
 
+const localInbox =
+  window.location.protocol === "http:" &&
+  ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
 type Email = {
   uid: number | string;
   sender: string;
@@ -167,7 +171,9 @@ export function ConnectedInbox({
               ? "Connected with Google"
               : inbox
                 ? email
-                : "Allow MailGuard to read and analyze your inbox."}
+                : localInbox
+                  ? "Allow MailGuard to read and analyze your inbox."
+                  : "Google grants read-only inbox access. MailGuard saves analysis reports in your workspace history."}
           </p>
         </div>
         {(inbox || google) && (
@@ -198,18 +204,20 @@ export function ConnectedInbox({
           >
             <Link2 size={16} /> Continue with Google
           </button>
-          <button
-            className="secondary"
-            disabled={!!busy}
-            aria-expanded={showPassword}
-            onClick={() => {
-              setShowPassword(!showPassword);
-              setPassword("");
-              setError("");
-            }}
-          >
-            Use an app password
-          </button>
+          {localInbox && (
+            <button
+              className="secondary"
+              disabled={!!busy}
+              aria-expanded={showPassword}
+              onClick={() => {
+                setShowPassword(!showPassword);
+                setPassword("");
+                setError("");
+              }}
+            >
+              Use an app password
+            </button>
+          )}
         </div>
       )}
       {!inbox && !google && showPassword && (

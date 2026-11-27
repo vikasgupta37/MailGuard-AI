@@ -94,8 +94,8 @@ def error(status, message, correlation):
 async def limits(request: Request, call_next):
     cid = uuid4().hex
     request.state.cid = cid
-    if HOSTED and request.url.path.startswith(f"{PREFIX}/inbox/"):
-        return error(503, "Connected Gmail is available in the local workspace", cid)
+    if HOSTED and request.url.path in (f"{PREFIX}/inbox/messages", f"{PREFIX}/inbox/analyses"):
+        return error(403, "Use Continue with Google in the hosted workspace.", cid)
     if request.method not in ("GET", "HEAD"):
         origin = request.headers.get("origin")
         if origin and origin not in ALLOWED_ORIGINS:
@@ -174,7 +174,6 @@ def analyst_login(login: Login):
 @app.post(PREFIX + "/session/logout")
 def logout(user=Depends(identity)):
     store.sign_out(user)
-    google_inbox.disconnect(user["digest"])
     return {"signed_out": True}
 
 

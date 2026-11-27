@@ -48,11 +48,17 @@ Get-Content -LiteralPath .local/analyst-code
 ## Connected Gmail inbox
 Open **Connected inbox** and select **Continue with Google** to grant read-only Gmail access. For local setup, enable the Gmail API in your Google Cloud project, configure the OAuth consent screen and create a **Web application** OAuth client. Add http://127.0.0.1:5173/ as an authorized redirect URI, including the trailing slash. If you open MailGuard at http://localhost:5173/, register that URI as well. For an external consent screen in Testing, add the Google account you plan to use to the test users list. [Google OAuth setup](https://developers.google.com/identity/protocols/oauth2/web-server).
 
-Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the project’s local .env file and restart the backend. Google access is held in backend memory for the current MailGuard session and expires within an hour. Connect again when it expires.
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the project’s local `.env` file and restart the backend. Google access is scoped to the current MailGuard session, stored encrypted, and expires within an hour. Connect again when it expires.
 
-**Use an app password** is also available. MailGuard lists 20 inbox messages at a time. Select **Analyze** beside a message to open its report, or **Load older emails** to browse earlier messages.
+**Use an app password** is available on localhost. MailGuard lists 20 inbox messages at a time. Select **Analyze** beside a message to open its report, or **Load older emails** to browse earlier messages.
 
-Inbox analysis runs locally, including when the workspace is in Foundry mode. MailGuard fetches headers for the list and downloads the full message only when you request analysis. The browser keeps the app password in memory until you disconnect, sign out, or reload. Reports appear in the current workspace history without saving the full message.
+Inbox analysis runs on the MailGuard backend using offline rules. MailGuard fetches headers for the list and downloads the full message only when you request analysis. The browser keeps the app password in memory until you disconnect, sign out, or reload. Reports appear in the current workspace history without saving the full message.
+
+### Gmail on Vercel
+
+In the Google OAuth web client, register the Vercel production URL as an authorized redirect URI with a trailing slash. For MailGuard’s current deployment, use `https://mailguard-ai-phi.vercel.app/`. Enable the Gmail API and add demo accounts as test users if Google Auth Platform has the app in Testing.
+
+In Vercel’s Production environment, set the backend variables `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `MAILGUARD_GOOGLE_TOKEN_KEY`, then redeploy. The token key is a Fernet key. Generate it with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` and store it as a sensitive environment variable. Use the production domain when connecting Gmail. Google classifies `gmail.readonly` as a restricted scope and applies [verification requirements](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification) to public OAuth apps.
 
 ## Microsoft framework
 The guide’s local agent pattern is implemented with Microsoft Agent Framework core 1.26.0, OpenAI connector 1.18.2 and Foundry hosting 1.0.0b261112. FastAPI creates one case-scoped MailGuardPhishingAnalyser for a live assessment. The model sees normalized evidence through one bounded read-only tool. It selects supported evidence and a notice focus. Python checks the proposed verdict and citations and constructs the final report. Provider transport was simulated for automated verification. An organizer credential is still needed for live verification.

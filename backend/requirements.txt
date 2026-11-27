@@ -5,4 +5,5 @@ python-dotenv>=1,<2
 tldextract>=5.1,<6
 httpx>=0.27,<1
 psycopg[binary]>=3.2,<4
+cryptography>=44,<51
 pytest>=8,<10

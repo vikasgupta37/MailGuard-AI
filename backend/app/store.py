@@ -50,6 +50,14 @@ def database(write=False):
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, owner TEXT NOT NULL, analyst INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS google_connections (
+    session_digest TEXT PRIMARY KEY REFERENCES sessions(digest) ON DELETE CASCADE,
+    flow TEXT NOT NULL,
+    phase TEXT NOT NULL,
+    expires BIGINT NOT NULL,
+    encrypted TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS google_connection_expiry ON google_connections(expires);
 CREATE TABLE IF NOT EXISTS analyses (id TEXT PRIMARY KEY, owner TEXT NOT NULL, report TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS owner_analyses ON analyses(owner);
 CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, analysis TEXT REFERENCES analyses(id), revision INTEGER, actor TEXT, action TEXT, time TEXT);

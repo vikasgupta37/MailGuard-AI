@@ -1,4 +1,4 @@
-"""Google authorization and Gmail API access for the local connected inbox."""
+"""Google authorization and Gmail API access for the connected inbox."""
 
 import asyncio
 import base64
@@ -6,27 +6,27 @@ import binascii
 import hashlib
 import os
 import secrets
-from threading import Lock
-from time import monotonic
-from typing import Literal
+from time import time
 from urllib.parse import urlencode
 
 import httpx
+from cryptography.fernet import Fernet, InvalidToken
 from pydantic import Field
+from starlette.concurrency import run_in_threadpool
 
+from . import store
 from .config import MAX_BYTES
 from .models import Strict
 from .store import Problem
 
 SCOPE = "https://www.googleapis.com/auth/gmail.readonly"
 GMAIL = "https://gmail.googleapis.com/gmail/v1/users/me"
-_pending: dict[str, tuple[str, str, str, float]] = {}
-_connections: dict[str, tuple[str, float]] = {}
-_lock = Lock()
+LOCAL_ORIGINS = {"http://127.0.0.1:5173", "http://localhost:5173"}
+_LOCAL_KEY = Fernet.generate_key()
 
 
 class Start(Strict):
-    origin: Literal["http://127.0.0.1:5173", "http://localhost:5173"]
+    origin: str = Field(min_length=1, max_length=256)
 
 
 class Complete(Strict):
@@ -42,24 +42,38 @@ class Message(Strict):
     id: str = Field(max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
 
 
-def _prune():
-    now = monotonic()
-    for collection in (_pending, _connections):
-        for owner, entry in list(collection.items()):
-            if entry[-1] <= now:
-                del collection[owner]
+def _encryption():
+    key = os.getenv("MAILGUARD_GOOGLE_TOKEN_KEY")
+    if not key and os.getenv("VERCEL") != "1":
+        return Fernet(_LOCAL_KEY)
+    try:
+        return Fernet((key or "").encode())
+    except (ValueError, binascii.Error):
+        raise Problem(503, "Google sign-in storage is not configured.") from None
+
+
+def _access_token(owner: str) -> str | None:
+    with store.database() as con:
+        row = con.execute(
+            """SELECT encrypted FROM google_connections
+               WHERE session_digest=? AND phase='connected' AND expires>?""",
+            (owner, int(time())),
+        ).fetchone()
+    if row:
+        try:
+            return _encryption().decrypt(row["encrypted"].encode()).decode()
+        except InvalidToken:
+            return None
+    return None
 
 
 def status(owner: str):
-    with _lock:
-        _prune()
-        return {"connected": owner in _connections}
+    return {"connected": _access_token(owner) is not None}
 
 
 def disconnect(owner: str):
-    with _lock:
-        _pending.pop(owner, None)
-        _connections.pop(owner, None)
+    with store.database(True) as con:
+        con.execute("DELETE FROM google_connections WHERE session_digest=?", (owner,))
 
 
 def _configuration() -> tuple[str, str]:
@@ -74,6 +88,12 @@ def _configuration() -> tuple[str, str]:
 
 
 def start(owner: str, origin: str):
+    if os.getenv("VERCEL") == "1":
+        domain = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+        if not domain or origin != f"https://{domain}":
+            raise Problem(403, "Open MailGuard’s production URL to connect Gmail.")
+    elif origin not in LOCAL_ORIGINS:
+        raise Problem(403, "Unrecognized workspace origin")
     client_id, _ = _configuration()
     redirect = origin + "/"
     state = secrets.token_urlsafe(32)
@@ -83,9 +103,18 @@ def start(owner: str, origin: str):
         .decode()
         .rstrip("=")
     )
-    with _lock:
-        _prune()
-        _pending[owner] = (state, verifier, redirect, monotonic() + 600)
+    encrypted = _encryption().encrypt(f"{verifier}\n{redirect}".encode()).decode()
+    now = int(time())
+    with store.database(True) as con:
+        con.execute("DELETE FROM google_connections WHERE expires<=?", (now,))
+        con.execute(
+            """INSERT INTO google_connections(session_digest,flow,phase,expires,encrypted)
+               SELECT digest,?,'pending',?,? FROM sessions WHERE digest=?
+               ON CONFLICT(session_digest) DO UPDATE SET
+               flow=excluded.flow, phase=excluded.phase,
+               expires=excluded.expires, encrypted=excluded.encrypted""",
+            (store.digest(state), now + 600, encrypted, owner),
+        )
     query = urlencode(
         {
             "client_id": client_id,
@@ -102,20 +131,42 @@ def start(owner: str, origin: str):
     return {"url": f"https://accounts.google.com/o/oauth2/v2/auth?{query}"}
 
 
-async def complete(owner: str, item: Complete):
-    with _lock:
-        _prune()
-        pending = _pending.get(owner)
-        if pending is None or not secrets.compare_digest(
-            item.state.encode(), pending[0].encode()
-        ):
-            raise Problem(
-                400, "Google sign-in has expired. Start again from Connected inbox."
+def _claim(owner: str, flow: str) -> tuple[str, str]:
+    with store.database(True) as con:
+        pending = con.execute(
+            """UPDATE google_connections SET phase='exchanging'
+               WHERE session_digest=? AND flow=? AND phase='pending' AND expires>?
+               RETURNING encrypted""",
+            (owner, flow, int(time())),
+        ).fetchone()
+    if pending:
+        try:
+            verifier, redirect = (
+                _encryption().decrypt(pending["encrypted"].encode()).decode().split("\n", 1)
             )
-        del _pending[owner]
+            return verifier, redirect
+        except InvalidToken:
+            pass
+    raise Problem(400, "Google sign-in has expired. Start again from Connected inbox.")
+
+
+def _save_access(owner: str, flow: str, access_token: str, expires: int):
+    encrypted = _encryption().encrypt(access_token.encode()).decode()
+    with store.database(True) as con:
+        result = con.execute(
+            """UPDATE google_connections SET phase='connected', expires=?, encrypted=?
+               WHERE session_digest=? AND flow=? AND phase='exchanging' AND expires>?""",
+            (int(time()) + min(expires, 3600), encrypted, owner, flow, int(time())),
+        )
+        if not result.rowcount:
+            raise Problem(400, "Google sign-in has expired. Start again from Connected inbox.")
+
+
+async def complete(owner: str, item: Complete):
+    flow = store.digest(item.state)
+    verifier, redirect = await run_in_threadpool(_claim, owner, flow)
     if item.code is None:
         raise Problem(400, "Google authorization was cancelled.")
-    _, verifier, redirect, _ = pending
     client_id, secret = _configuration()
     try:
         async with httpx.AsyncClient(timeout=12) as client:
@@ -136,22 +187,21 @@ async def complete(owner: str, item: Complete):
             raise Problem(403, "Allow read-only Gmail access to connect your inbox.")
         access_token = token["access_token"]
         expires = int(token["expires_in"])
+        if not isinstance(access_token, str) or not access_token or expires <= 0:
+            raise ValueError("Invalid access token response")
     except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         raise Problem(
             502, "Google could not complete sign-in. Try connecting again."
         ) from None
-    with _lock:
-        _connections[owner] = (access_token, monotonic() + min(expires, 3600))
+    await run_in_threadpool(_save_access, owner, flow, access_token, expires)
     return {"connected": True}
 
 
 def _auth(owner: str) -> dict:
-    with _lock:
-        _prune()
-        connection = _connections.get(owner)
-    if connection is None:
+    access_token = _access_token(owner)
+    if access_token is None:
         raise Problem(401, "Google access expired. Connect your inbox again.")
-    return {"Authorization": f"Bearer {connection[0]}"}
+    return {"Authorization": f"Bearer {access_token}"}
 
 
 async def _get(client, path, params=None):
@@ -215,7 +265,8 @@ def _forbidden(result: httpx.Response) -> Problem:
 
 
 async def messages(owner: str, cursor: str | None):
-    async with httpx.AsyncClient(headers=_auth(owner), timeout=12) as client:
+    headers = await run_in_threadpool(_auth, owner)
+    async with httpx.AsyncClient(headers=headers, timeout=12) as client:
         params = {"labelIds": "INBOX", "maxResults": 20}
         if cursor:
             params["pageToken"] = cursor
@@ -261,7 +312,8 @@ async def messages(owner: str, cursor: str | None):
 
 
 async def read(owner: str, key: str) -> bytes:
-    async with httpx.AsyncClient(headers=_auth(owner), timeout=12) as client:
+    headers = await run_in_threadpool(_auth, owner)
+    async with httpx.AsyncClient(headers=headers, timeout=12) as client:
         item = await _get(
             client,
             f"messages/{key}",

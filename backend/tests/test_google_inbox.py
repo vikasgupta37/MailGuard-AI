@@ -31,14 +31,26 @@ def test_google_permission_error(details, status, message):
     assert "private provider details" not in error.message
 
 
-def test_google_workspace_authorization(api, monkeypatch):
+@pytest.mark.parametrize("hosted", [False, True])
+def test_google_workspace_authorization(api, monkeypatch, hosted):
+    origin = {"origin": "http://127.0.0.1:5173"}
+    if hosted:
+        hostname = "mailguard.example"
+        monkeypatch.setenv("VERCEL", "1")
+        monkeypatch.setenv("VERCEL_PROJECT_PRODUCTION_URL", hostname)
+        monkeypatch.setenv(
+            "MAILGUARD_GOOGLE_TOKEN_KEY", google_inbox.Fernet.generate_key().decode()
+        )
+        origin = {"origin": f"https://{hostname}"}
     monkeypatch.delenv("GOOGLE_CLIENT_ID", raising=False)
     monkeypatch.delenv("GOOGLE_CLIENT_SECRET", raising=False)
     prefix = "/api/v1/inbox/google"
-    origin = {"origin": "http://127.0.0.1:5173"}
     assert api.post(f"{prefix}/start", json=origin).status_code == 503
     monkeypatch.setenv("GOOGLE_CLIENT_ID", "mock-client")
     monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "mock-secret")
+    assert api.post(
+        f"{prefix}/start", json={"origin": "https://unrecognized.example"}
+    ).status_code == 403
     url = api.post(f"{prefix}/start", json=origin).json()["url"]
     params = parse_qs(urlparse(url).query)
     assert params["scope"] == [google_inbox.SCOPE]
@@ -104,9 +116,12 @@ def test_google_workspace_authorization(api, monkeypatch):
     )
     assert api.post(f"{prefix}/complete", json=callback).json() == {"connected": True}
     assert api.post(f"{prefix}/complete", json=callback).status_code == 400
+    assert api.get(f"{prefix}/status").json() == {"connected": True}
     page = api.post(f"{prefix}/messages", json={}).json()
     assert page["messages"][0]["subject"] == "Test"
     report = api.post(f"{prefix}/analyses", json={"id": "abcd"})
     assert report.status_code == 201 and report.json()["mode"] == "offline"
+    assert api.post(f"{prefix}/disconnect", json={}).json() == {"connected": False}
+    assert api.post(f"{prefix}/messages", json={}).status_code == 401
     api.post("/api/v1/session/logout")
     assert api.get(f"{prefix}/status").status_code == 401
