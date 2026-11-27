@@ -69,6 +69,28 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8088/responses -ContentType
 3. Unlock analyst review. Try **Simulate notice** on a pending revision. Approve it, simulate the notice and inspect the receipt. Edit the draft and save a revision to demonstrate renewed approval.
 4. Open **Demo lab** for expected and observed outcomes. Use **History** to filter the saved assessments. The browser test below records the walkthrough in `evaluation/results/mailguard-demo.webm`.
 
+## Workflow
+
+```mermaid
+flowchart TD
+    Start["Open MailGuard"] --> Source{"Choose an email source"}
+    Source -->|"Connected Gmail"| Auth["Authorize read-only access with Google"]
+    Auth --> Select["Select an email and click Analyze"]
+    Source -->|"Upload, paste, or Demo Lab"| Submit["Submit an email or run a sample"]
+
+    Select --> Parse["Parse headers, body, links, and attachment metadata"]
+    Submit --> Parse
+    Parse --> Check["Check sender, authentication, links, and phishing indicators"]
+    Check --> Score["Score the evidence and record missing information"]
+    Score --> Report["Show the verdict, score, confidence, and evidence"]
+    Report --> History["Save the assessment to workspace history"]
+    History --> Review{"Optional review of a draft notice"}
+    Review -->|"Approve and simulate delivery"| Receipt["Record a simulated delivery receipt"]
+    Review -->|"Reject"| Reject["Record the rejection"]
+```
+
+See the [workflow guide](docs/workflow.md) for the sequence diagrams.
+
 ## Architecture and checks
 
 The [architecture diagram](docs/architecture.md) shows how the interface, Gmail connection, scoring engine, and assessment history work together. The [GitHub Actions workflow](.github/workflows/ci.yml) runs the offline backend tests and frontend build on pushes to `main` and pull requests.
