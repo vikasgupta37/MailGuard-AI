@@ -13,3 +13,6 @@ dist/
 MailGuard-Submission.zip
 /docs/MailGuard-Solution.docx
 /evaluation/results/*.webm
+
+.vercel
+.env*

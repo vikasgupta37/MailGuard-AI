@@ -25,6 +25,19 @@ from .models import Assessment, Strict
 log = logging.getLogger("mailguard")
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 PREFIX = "/api/v1"
+HOSTED = os.getenv("VERCEL") == "1"
+PUBLIC_HOSTS = {
+    hostname
+    for name in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL")
+    if (hostname := os.getenv(name))
+}
+ALLOWED_ORIGINS = {
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    *(f"https://{host}" for host in PUBLIC_HOSTS),
+}
 SECRET = re.compile(
     r"\bsk-[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:password|api_key|access_token)\s*[=:]\s*\S+",
     re.I,
@@ -65,7 +78,7 @@ async def lifespan(app):
 app = FastAPI(title="MailGuard AI", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "testserver", "[::1]"],
+    allowed_hosts=["localhost", "127.0.0.1", "testserver", "[::1]", *sorted(PUBLIC_HOSTS)],
 )
 
 
@@ -81,15 +94,12 @@ def error(status, message, correlation):
 async def limits(request: Request, call_next):
     cid = uuid4().hex
     request.state.cid = cid
+    if HOSTED and request.url.path.startswith(f"{PREFIX}/inbox/"):
+        return error(503, "Connected Gmail is available in the local workspace", cid)
     if request.method not in ("GET", "HEAD"):
         origin = request.headers.get("origin")
-        if origin and origin not in {
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "http://localhost:8000",
-            "http://127.0.0.1:8000",
-        }:
-            return error(403, "Unrecognized local origin", cid)
+        if origin and origin not in ALLOWED_ORIGINS:
+            return error(403, "Unrecognized workspace origin", cid)
         length = 0
         chunks = []
         async for chunk in request.stream():
