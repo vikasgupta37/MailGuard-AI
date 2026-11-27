@@ -1,6 +1,9 @@
 # MailGuard AI
 **Agentic phishing email detection and threat analysis · UC17**
 
+[![Demo · Live Now](https://img.shields.io/badge/DEMO-LIVE%20NOW-FF6533?style=for-the-badge&logo=icloud&logoColor=white&labelColor=555555)](https://mailguard-ai-phi.vercel.app/)
+[![Project · Repository](https://img.shields.io/badge/PROJECT-REPOSITORY-8AC800?style=for-the-badge&logo=github&logoColor=white&labelColor=555555)](https://github.com/vikasgupta37/MailGuard-AI)
+
 Detect. Analyze. Protect.
 
 MailGuard helps a security analyst assess a reported email, inspect the evidence and decide whether to approve a simulated notice. The local dashboard accepts EML files, raw RFC email and twelve synthetic scenarios. Each assessment includes a verdict, confidence, weighted findings, source records, unknowns and drafts for the reporter and SOC.
