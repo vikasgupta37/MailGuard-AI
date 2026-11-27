@@ -1,0 +1,74 @@
+{
+  "UC17-01": {
+    "verdict": "phishing",
+    "indicators": [
+      "credential",
+      "urgency",
+      "suspicious"
+    ]
+  },
+  "UC17-02": {
+    "verdict": "phishing",
+    "indicators": [
+      "executive",
+      "payment"
+    ]
+  },
+  "UC17-03": {
+    "verdict": "phishing",
+    "indicators": [
+      "vendor",
+      "financial"
+    ]
+  },
+  "UC17-04": {
+    "verdict": "suspicious",
+    "indicators": [
+      "link"
+    ]
+  },
+  "UC17-05": {
+    "verdict": "phishing",
+    "indicators": [
+      "malicious"
+    ]
+  },
+  "UC17-06": {
+    "verdict": "benign",
+    "indicators": []
+  },
+  "UC17-07": {
+    "verdict": "benign",
+    "indicators": []
+  },
+  "UC17-08": {
+    "verdict": "spam",
+    "indicators": [
+      "bulk"
+    ]
+  },
+  "UC17-09": {
+    "verdict": "inconclusive",
+    "indicators": [
+      "missing",
+      "unknown"
+    ]
+  },
+  "UC17-10": {
+    "verdict": "invalid",
+    "indicators": []
+  },
+  "UC17-11": {
+    "verdict": "suspicious",
+    "indicators": [
+      "injection"
+    ]
+  },
+  "UC17-12": {
+    "verdict": "phishing",
+    "indicators": [
+      "credential",
+      "suspension"
+    ]
+  }
+}

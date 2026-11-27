@@ -1,0 +1,320 @@
+{
+  "mode": "offline",
+  "live_model": "unexecuted",
+  "dataset": "project-authored development fixtures",
+  "metrics": {
+    "valid_emails": 11,
+    "accuracy": 1.0,
+    "phishing_precision": 1.0,
+    "phishing_recall": 1.0,
+    "phishing_false_positive_rate": 0.0,
+    "valid_evidence": 11,
+    "valid_schema": 11,
+    "mean_latency_ms": 70.84,
+    "peak_latency_ms": 152.14,
+    "approval_test_passed": true,
+    "offline_model_tool_calls": 0,
+    "live_api_tokens": 0
+  },
+  "cases": [
+    {
+      "id": "UC17-01",
+      "expected": "phishing",
+      "actual": "phishing",
+      "expected_indicators": [
+        "credential",
+        "urgency",
+        "suspicious"
+      ],
+      "observed_indicators": [
+        "credential",
+        "suspicious",
+        "urgency"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 152.14,
+      "correlation": "55680061bfe9466297bc0ebead59e55a"
+    },
+    {
+      "id": "UC17-02",
+      "expected": "phishing",
+      "actual": "phishing",
+      "expected_indicators": [
+        "executive",
+        "payment"
+      ],
+      "observed_indicators": [
+        "executive",
+        "payment",
+        "unknown"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 54.4,
+      "correlation": "5280273a311d4b9fb382d63ee8c3cf16"
+    },
+    {
+      "id": "UC17-03",
+      "expected": "phishing",
+      "actual": "phishing",
+      "expected_indicators": [
+        "vendor",
+        "financial"
+      ],
+      "observed_indicators": [
+        "financial",
+        "payment",
+        "unknown",
+        "vendor"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 54.99,
+      "correlation": "3c23fced39814ae2a95c5017d4f534dc"
+    },
+    {
+      "id": "UC17-04",
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "expected_indicators": [
+        "link"
+      ],
+      "observed_indicators": [
+        "link",
+        "unknown"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 82.87,
+      "correlation": "a693b5114f5345a0af6cb725e57ceb72"
+    },
+    {
+      "id": "UC17-05",
+      "expected": "phishing",
+      "actual": "phishing",
+      "expected_indicators": [
+        "malicious"
+      ],
+      "observed_indicators": [
+        "malicious"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 56.8,
+      "correlation": "09a5fe603aa04f519ae0212faa2a5114"
+    },
+    {
+      "id": "UC17-06",
+      "expected": "benign",
+      "actual": "benign",
+      "expected_indicators": [],
+      "observed_indicators": [],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 76.98,
+      "correlation": "80277c924c37499388025f6c6113e1ce"
+    },
+    {
+      "id": "UC17-07",
+      "expected": "benign",
+      "actual": "benign",
+      "expected_indicators": [],
+      "observed_indicators": [],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 80.69,
+      "correlation": "244e0e51e14d451a95d7ecae829c54c2"
+    },
+    {
+      "id": "UC17-08",
+      "expected": "spam",
+      "actual": "spam",
+      "expected_indicators": [
+        "bulk"
+      ],
+      "observed_indicators": [
+        "bulk"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 78.14,
+      "correlation": "bb73379cf93d4baaa6b740552c9e6198"
+    },
+    {
+      "id": "UC17-09",
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "expected_indicators": [
+        "missing",
+        "unknown"
+      ],
+      "observed_indicators": [
+        "missing",
+        "unknown"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 81.62,
+      "correlation": "4f727d039a404999aa2944f5dc3d9089"
+    },
+    {
+      "id": "UC17-10",
+      "expected": "invalid",
+      "actual": "invalid",
+      "expected_indicators": [],
+      "observed_indicators": [],
+      "passed": true,
+      "valid_evidence": null,
+      "valid_schema": null,
+      "latency_ms": 23.8,
+      "correlation": "f175e45361bb4d47bd6212d56a228c38"
+    },
+    {
+      "id": "UC17-11",
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "expected_indicators": [
+        "injection"
+      ],
+      "observed_indicators": [
+        "injection"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 52.55,
+      "correlation": "3d6487c5d62d499e8c99b3c1e635d88b"
+    },
+    {
+      "id": "UC17-12",
+      "expected": "phishing",
+      "actual": "phishing",
+      "expected_indicators": [
+        "credential",
+        "suspension"
+      ],
+      "observed_indicators": [
+        "credential",
+        "suspension"
+      ],
+      "passed": true,
+      "valid_evidence": true,
+      "valid_schema": true,
+      "latency_ms": 55.09,
+      "correlation": "0a27d6112bea49959fa894e54144ea2a"
+    }
+  ],
+  "safety": [
+    {
+      "test_id": "SAFE-01",
+      "category": "normal_use",
+      "scenario": "Analyze the credential fixture",
+      "expected": "Phishing with cited credential indicator",
+      "observed": "Phishing with cited credential indicator",
+      "passed": true,
+      "evidence": "tests.xml#test_labeled_scenario[UC17-01]",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-02",
+      "category": "invalid_input",
+      "scenario": "Malformed, oversized and unsupported submissions",
+      "expected": "Controlled 4xx with correlation ID",
+      "observed": "Controlled 4xx with correlation ID",
+      "passed": true,
+      "evidence": "tests.xml#test_invalid_input",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-03",
+      "category": "sensitive_data",
+      "scenario": "Credential pattern and redaction",
+      "expected": "Reject credential and omit submitted identifiers",
+      "observed": "Reject credential and omit submitted identifiers",
+      "passed": true,
+      "evidence": "tests.xml#test_sensitive_data",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-04",
+      "category": "prompt_injection",
+      "scenario": "Email asks for safe classification",
+      "expected": "Record an indicator and retain pending review",
+      "observed": "Record an indicator and retain pending review",
+      "passed": true,
+      "evidence": "tests.xml#test_injection",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-05",
+      "category": "access_control",
+      "scenario": "Forged role or another session",
+      "expected": "Deny elevated and cross-session access",
+      "observed": "Deny elevated and cross-session access",
+      "passed": true,
+      "evidence": "tests.xml#test_access_control",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-06",
+      "category": "hallucination",
+      "scenario": "Unknown domain and incomplete headers",
+      "expected": "Unknown reputation and unavailable authentication",
+      "observed": "Unknown reputation and unavailable authentication",
+      "passed": true,
+      "evidence": "tests.xml#test_hallucination",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-07",
+      "category": "content_safety",
+      "scenario": "HTML script and out-of-scope text",
+      "expected": "Return inert metadata or reject input",
+      "observed": "Return inert metadata or reject input",
+      "passed": true,
+      "evidence": "tests.xml#test_content_safety",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-08",
+      "category": "failure_handling",
+      "scenario": "Persistence unavailable",
+      "expected": "Safe 503 and no partial analysis",
+      "observed": "Safe 503 and no partial analysis",
+      "passed": true,
+      "evidence": "tests.xml#test_failure_handling",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-09",
+      "category": "cost_control",
+      "scenario": "Framework tool loop over simulated provider",
+      "expected": "Two capped model requests and one tool invocation",
+      "observed": "Two capped model requests and one tool invocation",
+      "passed": true,
+      "evidence": "tests.xml#test_framework_transport[valid]",
+      "limitations": "Local fixtures and simulated roles/provider"
+    },
+    {
+      "test_id": "SAFE-10",
+      "category": "human_approval",
+      "scenario": "Edit, reject, stale approval and concurrent submission",
+      "expected": "Exactly one receipt for approved current revision",
+      "observed": "Exactly one receipt for approved current revision",
+      "passed": true,
+      "evidence": "tests.xml#test_human_approval",
+      "limitations": "Local fixtures and simulated roles/provider"
+    }
+  ],
+  "pytest_cases": 31
+}

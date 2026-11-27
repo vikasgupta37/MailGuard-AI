@@ -1,0 +1,11 @@
+From: Robin Example <desk@outside.test>
+To: intake@aster.test
+Return-Path: <report@outside.test>
+Subject: Finance review
+Message-ID: <UC17-02@aster.test>
+Date: Mon, 02 Nov 2026 09:00:00 +0000
+Authentication-Results: mx.aster.test; spf=pass smtp.mailfrom=outside.test; dkim=pass header.d=outside.test; dmarc=pass header.from=outside.test
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Synthetic excerpt: wire transfer requested.

@@ -1,0 +1,11 @@
+From: team@aster.test
+To: intake@aster.test
+Return-Path: <report@aster.test>
+Subject: Weekly studio notes
+Message-ID: <UC17-06@aster.test>
+Date: Mon, 02 Nov 2026 09:00:00 +0000
+Authentication-Results: mx.aster.test; spf=pass smtp.mailfrom=aster.test; dkim=pass header.d=aster.test; dmarc=pass header.from=aster.test
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The library schedule is attached to the team calendar.

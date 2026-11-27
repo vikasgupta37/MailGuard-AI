@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "aster.test",
+    "record_id": "REP-001",
+    "reputation": "trusted",
+    "reason": "Assigned for the local synthetic benchmark",
+    "source": "SYN-REP",
+    "last_reviewed": "2026-11-01"
+  },
+  {
+    "domain": "paper.test",
+    "record_id": "REP-002",
+    "reputation": "trusted",
+    "reason": "Assigned for the local synthetic benchmark",
+    "source": "SYN-REP",
+    "last_reviewed": "2026-11-01"
+  },
+  {
+    "domain": "flagged.test",
+    "record_id": "REP-003",
+    "reputation": "known_malicious",
+    "reason": "Assigned for the local synthetic benchmark",
+    "source": "SYN-REP",
+    "last_reviewed": "2026-11-01"
+  },
+  {
+    "domain": "watch.test",
+    "record_id": "REP-004",
+    "reputation": "suspicious",
+    "reason": "Assigned for the local synthetic benchmark",
+    "source": "SYN-REP",
+    "last_reviewed": "2026-11-01"
+  }
+]

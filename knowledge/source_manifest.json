@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "provenance": "Project-authored, fictional fixtures; local exact lookups only",
+  "sources": [
+    "organization_context.json",
+    "domain_reputation.json",
+    "assessment_rubric.json"
+  ]
+}

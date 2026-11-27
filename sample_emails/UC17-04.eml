@@ -1,0 +1,11 @@
+From: hello@paper.test
+To: intake@aster.test
+Return-Path: <report@paper.test>
+Subject: Document reference
+Message-ID: <UC17-04@aster.test>
+Date: Mon, 02 Nov 2026 09:00:00 +0000
+Authentication-Results: mx.aster.test; spf=pass smtp.mailfrom=paper.test; dkim=pass header.d=paper.test; dmarc=pass header.from=paper.test
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<a href="https://other.test/reference">https://paper.test/reference</a>

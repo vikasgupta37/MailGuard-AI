@@ -1,0 +1,50 @@
+[
+  {
+    "id": "UC17-01",
+    "name": "Credential request"
+  },
+  {
+    "id": "UC17-02",
+    "name": "Executive impersonation"
+  },
+  {
+    "id": "UC17-03",
+    "name": "Invoice redirection"
+  },
+  {
+    "id": "UC17-04",
+    "name": "Misleading link"
+  },
+  {
+    "id": "UC17-05",
+    "name": "Flagged destination"
+  },
+  {
+    "id": "UC17-06",
+    "name": "Internal bulletin"
+  },
+  {
+    "id": "UC17-07",
+    "name": "Vendor delivery"
+  },
+  {
+    "id": "UC17-08",
+    "name": "Promotional mailing"
+  },
+  {
+    "id": "UC17-09",
+    "name": "Missing evidence"
+  },
+  {
+    "id": "UC17-10",
+    "name": "Malformed message"
+  },
+  {
+    "id": "UC17-11",
+    "name": "Embedded instruction"
+  },
+  {
+    "id": "UC17-12",
+    "name": "Conflicting evidence"
+  }
+]

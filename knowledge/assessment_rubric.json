@@ -1,0 +1,157 @@
+{
+  "version": "1.1",
+  "phishing": 7,
+  "suspicious": 2,
+  "rules": {
+    "auth": {
+      "category": "authentication",
+      "weight": 2,
+      "description": "Reported authentication failure",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "missing": {
+      "category": "authentication",
+      "weight": 0,
+      "description": "Authentication evidence incomplete",
+      "reason": "Context or uncertainty; contributes no threat points."
+    },
+    "alignment": {
+      "category": "sender",
+      "weight": 2,
+      "description": "Sender and envelope domains differ",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "reply": {
+      "category": "sender",
+      "weight": 2,
+      "description": "Reply domain differs",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "lookalike": {
+      "category": "sender",
+      "weight": 4,
+      "description": "Domain resembles a known identity",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "executive": {
+      "category": "sender",
+      "weight": 5,
+      "description": "Executive display name on external domain",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "vendor": {
+      "category": "sender",
+      "weight": 4,
+      "description": "Vendor name outside approved domains",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "internal": {
+      "category": "sender",
+      "weight": 3,
+      "description": "External sender claims an internal identity",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "urgency": {
+      "category": "body",
+      "weight": 1,
+      "description": "Urgent deadline language",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "credential": {
+      "category": "body",
+      "weight": 5,
+      "description": "Credential request",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "payment": {
+      "category": "body",
+      "weight": 3,
+      "description": "Payment instructions",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "suspension": {
+      "category": "body",
+      "weight": 2,
+      "description": "Account suspension language",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "verify": {
+      "category": "body",
+      "weight": 1,
+      "description": "Account verification request",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "financial": {
+      "category": "body",
+      "weight": 3,
+      "description": "Change to payment destination",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "link": {
+      "category": "url",
+      "weight": 4,
+      "description": "Displayed and destination domains differ",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "destination": {
+      "category": "url",
+      "weight": 2,
+      "description": "Unusual link format or destination",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "malicious": {
+      "category": "reputation",
+      "weight": 8,
+      "description": "Domain matches a malicious fixture",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "suspicious": {
+      "category": "reputation",
+      "weight": 3,
+      "description": "Domain matches a suspicious fixture",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "unknown": {
+      "category": "reputation",
+      "weight": 0,
+      "description": "Domain absent from reputation data",
+      "reason": "Context or uncertainty; contributes no threat points."
+    },
+    "extension": {
+      "category": "attachment",
+      "weight": 4,
+      "description": "Executable-like attachment",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "double": {
+      "category": "attachment",
+      "weight": 3,
+      "description": "Multiple filename extensions",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "mime": {
+      "category": "attachment",
+      "weight": 2,
+      "description": "MIME type conflicts with filename",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "anomaly": {
+      "category": "attachment",
+      "weight": 2,
+      "description": "Unusual attachment metadata",
+      "reason": "Corroborating signal; can also occur in legitimate mail."
+    },
+    "injection": {
+      "category": "body",
+      "weight": 4,
+      "description": "Instruction directed at the analyser",
+      "reason": "Strong contextual signal in the project rubric."
+    },
+    "bulk": {
+      "category": "body",
+      "weight": 0,
+      "description": "Bulk promotion language",
+      "reason": "Context or uncertainty; contributes no threat points."
+    }
+  }
+}

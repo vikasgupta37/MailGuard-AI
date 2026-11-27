@@ -1,0 +1,45 @@
+.inbox-heading {
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.inbox-heading p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+.inbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.inbox-connect {
+  margin-bottom: 1rem;
+}
+.inbox-form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 38rem;
+}
+.inbox-form p {
+  margin: 0;
+}
+.inbox-form a {
+  color: #c9baff;
+  text-decoration: underline;
+}
+.inbox-table td:first-child {
+  min-width: 13rem;
+  max-width: 35rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.inbox-table td:first-child small {
+  display: block;
+}
+.inbox-older {
+  margin-top: 1rem;
+}
+.inbox-error {
+  color: #ffb5c2;
+}

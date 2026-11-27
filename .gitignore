@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+!.env.example
+*.db*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.local/
+*.tsbuildinfo
+MailGuard-Submission.zip
+/docs/MailGuard-Solution.docx
+/evaluation/results/*.webm

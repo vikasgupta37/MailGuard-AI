@@ -1,0 +1,21 @@
+{
+  "record_id": "ORG-001",
+  "organization": "Aster Works",
+  "internal_domains": [
+    "aster.test"
+  ],
+  "executives": [
+    {
+      "name": "Robin Example",
+      "role": "Finance director"
+    }
+  ],
+  "vendors": [
+    {
+      "name": "Paper Supply",
+      "approved_domains": [
+        "paper.test"
+      ]
+    }
+  ]
+}
